@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin</title>
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+<div id="login" class="login-panel" hidden>
+  <div class="brand-mark">FL</div>
+  <p class="eyebrow">Freight operations</p>
+  <div>
+    <h1>Admin sign in</h1>
+    <p class="muted">Sign in to manage quote requests and shipments.</p>
+  </div>
+  <form id="loginForm">
+    <label for="pw">Admin password</label>
+    <input type="password" id="pw" placeholder="Password" autocomplete="current-password" required>
+    <button>Sign in</button>
+  </form>
+  <div id="loginMsg" role="status"></div>
+</div>
+<div id="app" class="admin-shell" hidden>
+  <aside class="sidebar">
+    <a class="brand" href="/admin" aria-label="Freight operations home">
+      <span class="brand-mark">FL</span>
+      <span><strong>Freight</strong><small>OPERATIONS</small></span>
+    </a>
+    <p class="nav-label">WORKSPACE</p>
+    <nav class="tabs" role="group" aria-label="Admin sections">
+      <button id="tq" aria-pressed="true"><span aria-hidden="true">▤</span> Quote requests</button>
+      <button id="ts" aria-pressed="false"><span aria-hidden="true">▣</span> Shipments</button>
+    </nav>
+    <p class="sidebar-note">Manage quotes, invoices, confirmed payments, tracking updates, and shipment documents.</p>
+  </aside>
+  <main class="main-content">
+    <header class="page-heading">
+      <div>
+        <p class="eyebrow">Freight operations</p>
+        <h1 id="pageTitle">Quote requests</h1>
+      </div>
+      <button class="alt" id="refresh">Refresh data</button>
+    </header>
+    <div id="msg" role="status"></div>
+    <section id="quotes" aria-label="Quote requests"></section>
+    <section id="ships" hidden aria-label="Shipments">
+      <form id="newShip" class="card">
+        <div class="form-heading">
+          <div><p class="eyebrow">Invoice and waybill details</p><h2>Add a shipment</h2></div>
+          <p class="muted">Enter the agreed price and customer email to prepare an invoice. The print-ready waybill includes three copies and a reference barcode.</p>
+        </div>
+        <fieldset>
+          <legend>Shipment details</legend>
+          <div class="grid">
+            <label>Reference <span class="muted">(optional)</span><input name="ref" placeholder="Generated if left blank"></label>
+            <label>Service<select name="service" id="svcSel" required></select></label>
+            <label>Origin<input name="origin" value="Guangzhou, China" placeholder="City, port or country" required></label>
+            <label>Destination<input name="destination" value="Los Angeles, United States of America" placeholder="City, port or country" required></label>
+            <label>Type of shipment<input name="mode" placeholder="Air freight, ocean, etc."></label>
+            <label>Carrier<input name="carrier" placeholder="Carrier name"></label>
+            <label>Carrier reference<input name="carrier_ref" placeholder="Carrier reference number"></label>
+            <label>Pickup date<input name="pickup_date" type="date"></label>
+            <label>Pickup time<input name="pickup_time" type="time"></label>
+            <label>Departure time<input name="departure_time" type="time"></label>
+            <label>Delivery date<input name="delivery_date" type="date"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Shipper and consignee</legend>
+          <div class="party-grid">
+            <div class="party-fields">
+              <h3>Shipper</h3>
+              <label>Name<input name="shipper" autocomplete="name"></label>
+              <label>Address<input name="shipper_addr" autocomplete="street-address"></label>
+              <div class="grid">
+                <label>Phone<input name="shipper_phone" type="tel" autocomplete="tel"></label>
+                <label>Email<input name="shipper_email" type="email" autocomplete="email"></label>
+              </div>
+            </div>
+            <div class="party-fields">
+              <h3>Consignee</h3>
+              <label>Name<input name="consignee"></label>
+              <label>Address<input name="consignee_addr"></label>
+              <div class="grid">
+                <label>Phone<input name="consignee_phone" type="tel"></label>
+                <label>Email<input name="consignee_email" type="email"></label>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Cargo and charges</legend>
+          <div class="grid">
+            <label>Product / cargo<input name="cargo" placeholder="Cargo description"></label>
+            <label>Packages<input name="packages" placeholder="Number and type of packages"></label>
+            <label>Quantity<input name="quantity" placeholder="Quantity"></label>
+            <label>Weight<input name="weight" placeholder="Weight and unit"></label>
+            <label>Total freight (USD)<input name="amount" type="number" min="0" step="0.01" placeholder="0.00"></label>
+            <label>Waybill comment<input name="comment" placeholder="Optional shipment note"></label>
+          </div>
+        </fieldset>
+        <button type="submit">Create shipment</button>
+      </form>
+      <div class="list-heading"><h2>Shipment records</h2><p class="muted">Email invoices, record cleared payments, then print or email receipts and tracking details.</p></div>
+      <div id="shipList"></div>
+    </section>
+  </main>
+</div>
+<script src="/admin.js"></script>
+</body>
+</html>

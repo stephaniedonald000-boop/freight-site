@@ -81,7 +81,7 @@ def waybill(s, label):
 
 
 def render_doc(s):
-    co = esc(os.environ.get("COMPANY_NAME", "Freight"))
+    co = esc(os.environ.get("COMPANY_NAME", "Freight Global"))
     refresh = "" if s["paid_at"] else '<meta http-equiv="refresh" content="10">'
     head = (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<meta name="robots" content="noindex">{refresh}<title>Documents {esc(s["ref"])}</title><style>{DOC_CSS}</style></head><body><div class="p">')
@@ -101,7 +101,7 @@ def render_doc(s):
 
 
 def render_invoice(s):
-    company = esc(os.environ.get("COMPANY_NAME") or "Freight")
+    company = esc(os.environ.get("COMPANY_NAME") or "Freight Global")
     invoice_no = "INV-" + esc(s["ref"])
     issued = time.strftime("%B %d, %Y", time.localtime(s["created"]))
     customer = esc(s["shipper"] or s["customer"])

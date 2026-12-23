@@ -9,7 +9,6 @@ document.querySelectorAll(".nav-dropdown .dropdown-menu a").forEach(link => {
 
 fetch("/api/config").then(r => r.json()).then(c => {
   if (c.company_name) document.title = c.company_name + " | Freight forwarding";
-  if (c.phone) { const a = $("#phone"); a.textContent = c.phone; a.href = "tel:" + c.phone.replace(/[^\d+]/g, ""); a.hidden = false; }
   $("#service").append(new Option("Choose a service", ""));
   c.services.forEach(s => $("#service").append(new Option(s, s)));
 });

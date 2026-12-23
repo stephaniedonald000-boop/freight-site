@@ -199,6 +199,12 @@ textarea{min-height:110px;resize:vertical}
   .tracking-card{gap:28px;padding:30px}
 }
 @media(max-width:680px){
+  .hero-actions span[aria-hidden="true"],
+  .track button span[aria-hidden="true"],
+  .service-card>a span[aria-hidden="true"],
+  .text-link span[aria-hidden="true"],
+  #quoteForm .button span[aria-hidden="true"],
+  .quote-aside>span:first-child{display:none}
   .wrap{width:min(100% - 32px,560px)}
   .header-inner{min-height:68px;gap:12px}
   .site-header .header-inner{padding-right:16px}
